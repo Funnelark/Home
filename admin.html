@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnelark — Leads Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { padding-top: 0; }
+
+    .admin-header {
+      background: var(--dark);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-header .logo { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--white); }
+    .admin-header .logo span { color: var(--accent); }
+    .admin-header p { font-size: 0.8rem; color: var(--mid); margin: 0; }
+
+    .admin-body { max-width: 1100px; margin: 0 auto; padding: 40px 28px; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+    }
+
+    .stat-box .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      margin-top: 6px;
+    }
+
+    .leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .leads-table th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      font-family: var(--font-display);
+    }
+
+    .leads-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--light);
+      vertical-align: top;
+    }
+
+    .leads-table tr:hover td { background: var(--panel); }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .badge-new { background: rgba(232,255,74,0.12); color: var(--accent); border: 1px solid rgba(232,255,74,0.2); }
+    .badge-contacted { background: rgba(74,240,200,0.1); color: var(--accent3); border: 1px solid rgba(74,240,200,0.2); }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--mid);
+    }
+
+    .empty-state .icon { font-size: 3rem; margin-bottom: 16px; }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar select, .filter-bar input {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 14px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .filter-bar select:focus, .filter-bar input:focus { border-color: var(--accent); }
+
+    .refresh-btn {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--mid);
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+
+    .refresh-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: var(--mid);
+    }
+
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .detail-cell { max-width: 200px; word-break: break-word; }
+    .email-link { color: var(--accent); }
+    .email-link:hover { text-decoration: underline; }
+
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      overflow-x: auto;
+    }
+
+    @media(max-width: 768px) {
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body style="background:var(--black);">
+
+  <!-- ADMIN HEADER -->
+  <div class="admin-header">
+    <div>
+      <div class="logo">Funnel<span>ark</span> <span style="color:var(--mid);font-size:0.9rem;font-weight:400;">/ Leads Dashboard</span></div>
+    </div>
+    <a href="index.html" style="font-size:0.82rem; color:var(--mid);">← Back to Site</a>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- STATS -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-box"><div class="num" id="stat-total">—</div><div class="lbl">Total Leads</div></div>
+      <div class="stat-box"><div class="num" id="stat-new" style="color:var(--accent);">—</div><div class="lbl">New (Uncontacted)</div></div>
+      <div class="stat-box"><div class="num" id="stat-high" style="color:var(--accent2);">—</div><div class="lbl">High Budget ($10k+)</div></div>
+      <div class="stat-box"><div class="num" id="stat-today">—</div><div class="lbl">Today</div></div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="Search name or email..." oninput="filterLeads()" style="min-width:220px;" />
+      <select id="filter-spend" onchange="filterLeads()">
+        <option value="">All budgets</option>
+        <option>$0 – $2,000/mo</option>
+        <option>$2,000 – $10,000/mo</option>
+        <option>$10,000 – $50,000/mo</option>
+        <option>$50,000+/mo</option>
+      </select>
+      <select id="filter-problem" onchange="filterLeads()">
+        <option value="">All problems</option>
+        <option>Not enough traffic / reach</option>
+        <option>Traffic not converting</option>
+        <option>High CPA / low ROAS</option>
+        <option>Poor customer retention / repeat purchase</option>
+        <option>No tracking / bad data</option>
+        <option>Need a full system from scratch</option>
+      </select>
+      <button class="refresh-btn" onclick="loadLeads()">⟳ Refresh</button>
+    </div>
+
+    <!-- TABLE -->
+    <div id="leads-container">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading leads from Firebase...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBlTaV_F6huDLoeKdPu8IqLPnvF1777Wgg",
+      authDomain: "funnelark-edf1b.firebaseapp.com",
+      projectId: "funnelark-edf1b",
+      storageBucket: "funnelark-edf1b.firebasestorage.app",
+      messagingSenderId: "444776420101",
+      appId: "1:444776420101:web:adc53994047cf2f1d61d6c",
+      measurementId: "G-0W2YDRNN5H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allLeads = [];
+
+    window.loadLeads = async function() {
+      document.getElementById('leads-container').innerHTML = `
+        <div class="loading"><div class="spinner"></div><p>Loading leads...</p></div>`;
+
+      try {
+        const q = query(collection(db, "leads"), orderBy("createdAt", "desc"));
+        const snapshot = await getDocs(q);
+
+        allLeads = [];
+        snapshot.forEach(doc => {
+          allLeads.push({ id: doc.id, ...doc.data() });
+        });
+
+        updateStats(allLeads);
+        renderTable(allLeads);
+
+      } catch (err) {
+        document.getElementById('leads-container').innerHTML = `
+          <div class="empty-state">
+            <div class="icon">⚠️</div>
+            <p>Error loading leads: ${err.message}</p>
+            <p style="font-size:0.82rem; margin-top:8px;">Make sure Firestore rules allow reads, and the database exists.</p>
+          </div>`;
+      }
+    };
+
+    function updateStats(leads) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      document.getElementById('stat-total').textContent = leads.length;
+      document.getElementById('stat-new').textContent = leads.filter(l => l.status === 'new').length;
+      document.getElementById('stat-high').textContent = leads.filter(l =>
+        l.adspend && (l.adspend.includes('10,000') || l.adspend.includes('50,000'))
+      ).length;
+      document.getElementById('stat-today').textContent = leads.filter(l => {
+        if (!l.createdAt) return false;
+        const d = l.createdAt.toDate ? l.createdAt.toDate() : new Date(l.createdAt);
+        return d >= today;
+      }).length;
+    }
+
+    window.filterLeads = function() {
+      const search = document.getElementById('search-input').value.toLowerCase();
+      const spend = document.getElementById('filter-spend').value;
+      const problem = document.getElementById('filter-problem').value;
+
+      const filtered = allLeads.filter(l => {
+        const matchSearch = !search ||
+          (l.name && l.name.toLowerCase().includes(search)) ||
+          (l.email && l.email.toLowerCase().includes(search));
+        const matchSpend = !spend || l.adspend === spend;
+        const matchProblem = !problem || l.problem === problem;
+        return matchSearch && matchSpend && matchProblem;
+      });
+
+      renderTable(filtered);
+    };
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
+        ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderTable(leads) {
+      if (leads.length === 0) {
+        document.getElementById('leads-container').innerHTML = `
+          <div class="empty-state">
+            <div class="icon">📭</div>
+            <p>No leads yet. Share your site to start collecting submissions.</p>
+          </div>`;
+        return;
+      }
+
+      const rows = leads.map(l => `
+        <tr>
+          <td>
+            <strong style="color:var(--white);">${esc(l.name || '—')}</strong><br>
+            <a class="email-link" href="mailto:${esc(l.email)}">${esc(l.email || '—')}</a>
+          </td>
+          <td class="detail-cell">
+            <a href="${esc(l.storeUrl || '#')}" target="_blank" style="color:var(--accent3); font-size:0.82rem;">${esc(l.storeUrl || '—')}</a>
+          </td>
+          <td>${esc(l.adspend || '—')}</td>
+          <td style="max-width:180px;">${esc(l.problem || '—')}</td>
+          <td>${esc(l.revenue || '—')}</td>
+          <td class="detail-cell" style="color:var(--mid); font-size:0.82rem;">${esc(l.message || '—')}</td>
+          <td><span class="badge badge-${l.status === 'new' ? 'new' : 'contacted'}">${esc(l.status || 'new')}</span></td>
+          <td style="font-size:0.78rem; color:var(--mid); white-space:nowrap;">${formatDate(l.createdAt)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('leads-container').innerHTML = `
+        <div class="table-wrap">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Name / Email</th>
+                <th>Store URL</th>
+                <th>Ad Spend</th>
+                <th>Problem</th>
+                <th>Revenue</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem; color:var(--mid); margin-top:12px; text-align:right;">${leads.length} lead${leads.length !== 1 ? 's' : ''} shown</p>
+      `;
+    }
+
+    function esc(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Auto-load on page open
+    window.loadLeads();
+  </script>
+
+</body>
+</html>

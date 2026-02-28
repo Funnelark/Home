@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Free Audit — Funnelark</title>
+  <meta name="description" content="Book a free 20-minute revenue audit. We'll review your funnel, your ads, and your biggest leaks — then tell you exactly what to fix." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-header" style="padding-bottom:56px;">
+  <div class="page-header-bg"></div>
+  <div class="container">
+    <div class="tag">Free Audit</div>
+    <h1>Ready to Build Your<br><span style="color:var(--accent)">Revenue Engine?</span></h1>
+    <p style="font-size:1.05rem; max-width:52ch; margin-top:20px;">Book a free 20-minute audit. We'll review your current funnel and tell you exactly what is broken and how to fix it. No pitch. No commitment.</p>
+  </div>
+</div>
+
+<!-- ========== CONTACT SPLIT ========== -->
+<section>
+  <div class="container">
+    <div class="contact-split">
+
+      <!-- LEFT INFO -->
+      <div>
+        <div class="tag">What to Expect</div>
+        <h2 style="font-size:1.8rem;">A 20-Minute Call That Changes How You See Your Growth.</h2>
+        <div class="divider"></div>
+        <p style="margin-top:4px;">We'll look at your current ads, funnel, and retention setup — and tell you the 2–3 biggest leaks costing you revenue right now.</p>
+
+        <div style="margin-top:36px;">
+          <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:24px;">
+            <div style="width:36px; height:36px; background:rgba(232,255,74,0.1); border:1px solid rgba(232,255,74,0.2); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:800; font-family:var(--font-display); flex-shrink:0;">1</div>
+            <div>
+              <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem; margin-bottom:4px;">Submit this form</h4>
+              <p style="font-size:0.85rem; margin-top:0;">Tell us about your store, your current spend, and your biggest challenge.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:flex-start; margin-bottom:24px;">
+            <div style="width:36px; height:36px; background:rgba(232,255,74,0.1); border:1px solid rgba(232,255,74,0.2); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:800; font-family:var(--font-display); flex-shrink:0;">2</div>
+            <div>
+              <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem; margin-bottom:4px;">Get audit slot options</h4>
+              <p style="font-size:0.85rem; margin-top:0;">We'll email you 3 available slots within 24 hours.</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:flex-start;">
+            <div style="width:36px; height:36px; background:rgba(232,255,74,0.1); border:1px solid rgba(232,255,74,0.2); border-radius:4px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:800; font-family:var(--font-display); flex-shrink:0;">3</div>
+            <div>
+              <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem; margin-bottom:4px;">20-minute revenue audit</h4>
+              <p style="font-size:0.85rem; margin-top:0;">We review your funnel live. You walk away with a clear action plan — whether we work together or not.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px; padding:24px; border:1px solid var(--border); border-radius:6px; background:var(--panel);">
+          <h4 style="color:var(--mid); margin-bottom:12px;">Prefer email?</h4>
+          <a href="mailto:hello@funnelark.com" style="color:var(--accent); font-family:var(--font-display); font-weight:700; font-size:1rem;">hello@funnelark.com</a>
+          <div style="margin-top:12px;">
+            <a href="https://linkedin.com/company/funnelark" target="_blank" style="color:var(--mid); font-size:0.88rem;">LinkedIn: linkedin.com/company/funnelark →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div>
+        <div class="card" id="form-card" style="border-color:var(--accent);">
+          <h3 style="margin-bottom:8px;">Book Your Free Store Audit</h3>
+          <p style="font-size:0.88rem; margin-bottom:28px;">Fill out this form. We'll send you audit slot options within 24 hours.</p>
+
+          <div id="audit-form">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="name" placeholder="Jane Smith" required />
+            </div>
+
+            <div class="form-group">
+              <label>Store URL *</label>
+              <input type="url" id="store-url" placeholder="https://yourstore.com" required />
+            </div>
+
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" placeholder="jane@yourstore.com" required />
+            </div>
+
+            <div class="form-group">
+              <label>Monthly Revenue</label>
+              <select id="revenue">
+                <option value="">Select range</option>
+                <option>Under $10k/mo</option>
+                <option>$10k – $50k/mo</option>
+                <option>$50k – $200k/mo</option>
+                <option>$200k+/mo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Monthly Ad Spend *</label>
+              <select id="adspend" required>
+                <option value="">Select range</option>
+                <option>$0 – $2,000/mo</option>
+                <option>$2,000 – $10,000/mo</option>
+                <option>$10,000 – $50,000/mo</option>
+                <option>$50,000+/mo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Biggest Problem Right Now *</label>
+              <select id="problem" required>
+                <option value="">Select your challenge</option>
+                <option>Not enough traffic / reach</option>
+                <option>Traffic not converting</option>
+                <option>High CPA / low ROAS</option>
+                <option>Poor customer retention / repeat purchase</option>
+                <option>No tracking / bad data</option>
+                <option>Need a full system from scratch</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Anything Else We Should Know?</label>
+              <textarea id="message" placeholder="Tell us about your brand, current ad setup, or any specific goals..."></textarea>
+            </div>
+
+            <button id="submit-btn" class="btn btn-primary" onclick="submitForm()" style="width:100%; justify-content:center; font-size:1rem; padding:16px;">
+              Send &amp; Get Audit Slots →
+            </button>
+
+            <p style="font-size:0.75rem; color:var(--muted); text-align:center; margin-top:12px;">No spam. No pitch calls without permission. We'll send you 3 audit slot options.</p>
+          </div>
+
+          <!-- Success state -->
+          <div class="form-success" id="form-success">
+            <div class="check">✅</div>
+            <h3 style="margin-bottom:12px;">You're on the list!</h3>
+            <p style="text-align:center; margin:0 auto;">We'll email you 3 audit slot options within 24 hours. Check your inbox — including spam, just in case.</p>
+            <p style="text-align:center; margin:16px auto 0; font-size:0.88rem;">In the meantime, explore our <a href="portfolio.html" style="color:var(--accent);">portfolio case studies →</a></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section style="background:var(--dark); border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <div class="tag">Common Questions</div>
+      <h2>Before You Book</h2>
+    </div>
+    <div style="max-width:720px; margin:0 auto;">
+      <div style="border:1px solid var(--border); border-radius:6px; overflow:hidden;">
+        <div style="padding:22px 28px; border-bottom:1px solid var(--border);">
+          <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem;">Is the audit really free?</h4>
+          <p style="font-size:0.88rem; margin-top:8px;">Yes. We spend 20 minutes reviewing your store, ads, and funnel — and give you a genuine breakdown of what's costing you money. No strings attached.</p>
+        </div>
+        <div style="padding:22px 28px; border-bottom:1px solid var(--border);">
+          <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem;">Do you work with brands outside the US?</h4>
+          <p style="font-size:0.88rem; margin-top:8px;">Yes. We work with Shopify and DTC brands in the United States and Europe. Time zones are not a barrier — we communicate async + weekly calls.</p>
+        </div>
+        <div style="padding:22px 28px; border-bottom:1px solid var(--border);">
+          <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem;">What's the minimum ad spend to work with you?</h4>
+          <p style="font-size:0.88rem; margin-top:8px;">The Launch Sprint is available to brands at any stage. The Growth Retainer works best at $2,000+/month in ad spend, though we evaluate each brand individually.</p>
+        </div>
+        <div style="padding:22px 28px;">
+          <h4 style="color:var(--white); text-transform:none; letter-spacing:0; font-size:0.95rem;">How soon can we start?</h4>
+          <p style="font-size:0.88rem; margin-top:8px;">After the audit, we can typically begin onboarding within 1–2 weeks, depending on our current capacity. We take a limited number of new brands each month.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER injected by nav.js -->
+<script src="assets/nav.js"></script>
+
+<!-- Firebase SDK (ESM via CDN) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBlTaV_F6huDLoeKdPu8IqLPnvF1777Wgg",
+    authDomain: "funnelark-edf1b.firebaseapp.com",
+    projectId: "funnelark-edf1b",
+    storageBucket: "funnelark-edf1b.firebasestorage.app",
+    messagingSenderId: "444776420101",
+    appId: "1:444776420101:web:adc53994047cf2f1d61d6c",
+    measurementId: "G-0W2YDRNN5H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  getAnalytics(app);
+
+  // Expose submitForm globally
+  window.submitForm = async function () {
+    const name     = document.getElementById('name').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const storeUrl = document.getElementById('store-url').value.trim();
+    const revenue  = document.getElementById('revenue').value;
+    const adspend  = document.getElementById('adspend').value;
+    const problem  = document.getElementById('problem').value;
+    const message  = document.getElementById('message').value.trim();
+
+    // Validation
+    if (!name || !email || !adspend || !problem) {
+      showError('Please fill in all required fields marked with *');
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showError('Please enter a valid email address.');
+      return;
+    }
+
+    // Disable button + show loading
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Saving...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    try {
+      await addDoc(collection(db, "leads"), {
+        name,
+        email,
+        storeUrl,
+        revenue,
+        adspend,
+        problem,
+        message,
+        createdAt: serverTimestamp(),
+        status: "new",
+        source: "contact-form"
+      });
+
+      // Show success
+      document.getElementById('audit-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+
+    } catch (err) {
+      console.error("Firebase error:", err);
+      btn.textContent = 'Send & Get Audit Slots →';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      showError('Something went wrong. Please email us at hello@funnelark.com');
+    }
+  };
+
+  function showError(msg) {
+    let el = document.getElementById('form-error');
+    if (!el) {
+      el = document.createElement('p');
+      el.id = 'form-error';
+      el.style.cssText = 'color:#ff5c3a;font-size:0.88rem;margin-bottom:12px;';
+      document.getElementById('submit-btn').before(el);
+    }
+    el.textContent = msg;
+  }
+</script>
+</body>
+</html>

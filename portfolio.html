@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Funnelark Ecommerce Performance Agency</title>
+  <meta name="description" content="Demonstration projects showing Funnelark's strategy and build specifications across fashion, supplements, and home decor ecommerce verticals." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .angle-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(232,255,74,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(232,255,74,0.2);
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin: 4px 4px 4px 0;
+    }
+
+    .spec-block {
+      margin-bottom: 28px;
+    }
+
+    .spec-block h4 {
+      color: var(--white);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-block ul {
+      list-style: none;
+    }
+
+    .spec-block ul li {
+      font-size: 0.88rem;
+      color: var(--mid);
+      padding: 5px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .spec-block ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .kpi-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .kpi-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="container">
+    <div class="tag">Portfolio</div>
+    <h1>Strategy That Works.<br><span style="color:var(--accent)">Results We Stand Behind.</span></h1>
+    <p style="font-size:1.05rem; max-width:54ch; margin-top:20px;">Our portfolio projects demonstrate the Funnelark Revenue Engine in action across ecommerce verticals. Every project includes a full funnel audit, ad strategy, and KPI model.</p>
+  </div>
+</div>
+
+<!-- ========== DISCLAIMER ========== -->
+<section style="padding:40px 0 0;">
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Transparency Notice:</strong> These are demonstration projects showing Funnelark's strategy + build specifications. They illustrate our methodology and system architecture. <strong>No fake revenue claims. No fabricated testimonials.</strong> KPI figures shown are logic-based assumptions, not reported client results.
+    </div>
+  </div>
+</section>
+
+<!-- ========== CASE STUDIES ========== -->
+<section style="padding-top:40px;">
+  <div class="container">
+
+    <!-- PROJECT 1: ARCWAY APPAREL -->
+    <div class="accordion-item" id="arcway">
+      <div class="accordion-header" onclick="toggleAccordion('arcway')">
+        <div>
+          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:6px; font-weight:700;">Fashion / Apparel · D2C Shopify</div>
+          <h3>ARCWAY Apparel — Fashion Funnel</h3>
+        </div>
+        <div class="accordion-icon">+</div>
+      </div>
+      <div class="accordion-body" id="arcway-body">
+        <div class="accordion-body-inner">
+          <div class="grid-2">
+            <div>
+              <div class="spec-block">
+                <h4>Brand Positioning</h4>
+                <p style="font-size:0.88rem; max-width:none;">ARCWAY is a contemporary streetwear brand targeting 22–35 year-old US consumers. Positioned at the intersection of elevated basics and cultural identity. Price point: $65–$180 per item. Shopify store.</p>
+              </div>
+
+              <div class="spec-block">
+                <h4>Funnel Architecture</h4>
+                <div class="funnel-diagram">
+                  <div class="funnel-stage tofu">TOFU — Cold Traffic: Interest + Lookalike (Meta) + Brand Search (Google)</div>
+                  <div class="funnel-stage mofu">MOFU — Warm: Product page visitors, 75% video viewers</div>
+                  <div class="funnel-stage bofu">BOFU — Hot: Add-to-cart, Initiate checkout, Purchasers</div>
+                  <div class="funnel-stage ret">RETENTION — Post-purchase email + win-back</div>
+                </div>
+              </div>
+
+              <div class="spec-block">
+                <h4>Campaign Structure</h4>
+                <ul>
+                  <li>Meta CBO — 3 ad sets: Cold interest, LAL 1%, LAL 2–5%</li>
+                  <li>Meta Retargeting — ATC 7-day, IC 3-day, PDP visitors 14-day</li>
+                  <li>Google — Brand search + Shopping catalog feed</li>
+                  <li>Weekly creative refresh: 2 new angles per week</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="spec-block">
+                <h4>Creative Angles Tested</h4>
+                <div style="margin-top:8px;">
+                  <span class="angle-tag">Social proof + UGC</span>
+                  <span class="angle-tag">Outfit styling video</span>
+                  <span class="angle-tag">Founder story</span>
+                  <span class="angle-tag">Urgency: Limited drop</span>
+                  <span class="angle-tag">Cultural identity hook</span>
+                  <span class="angle-tag">Before/after outfit</span>
+                  <span class="angle-tag">Price anchor</span>
+                  <span class="angle-tag">Celebrity-adjacent style</span>
+                </div>
+              </div>
+
+              <div class="spec-block">
+                <h4>Landing Page Wireframe Specs</h4>
+                <ul>
+                  <li>Hero: Product + social proof count above fold</li>
+                  <li>Sticky ATC bar on scroll</li>
+                  <li>UGC photo grid + 3 customer quotes</li>
+                  <li>Urgency module: "Only X left in this size"</li>
+                  <li>Trust icons: Free returns, secure checkout</li>
+                  <li>Upsell: "Complete the look" product block</li>
+                </ul>
+              </div>
+
+              <div class="spec-block">
+                <h4>Email Flow Map</h4>
+                <ul>
+                  <li>Welcome series: D0 brand story → D2 bestsellers → D5 social proof</li>
+                  <li>Abandoned cart: H1 reminder → H4 + social proof → H24 + urgency</li>
+                  <li>Post-purchase: D1 thank you → D7 how to style → D21 replenish/upsell</li>
+                  <li>Win-back: D60 "We miss you" → D67 offer → D74 final</li>
+                </ul>
+              </div>
+
+              <div class="spec-block">
+                <h4>KPI Logic Assumptions</h4>
+                <div class="kpi-grid">
+                  <div class="kpi-item"><div class="kpi-val">2.8×</div><div class="kpi-lbl">Target ROAS</div></div>
+                  <div class="kpi-item"><div class="kpi-val">2.4%</div><div class="kpi-lbl">CVR Goal</div></div>
+                  <div class="kpi-item"><div class="kpi-val">35%</div><div class="kpi-lbl">Cart Recovery</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <a href="contact.html" class="btn btn-primary">Build This System for My Brand →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: NUTRAPULSE -->
+    <div class="accordion-item" id="nutra">
+      <div class="accordion-header" onclick="toggleAccordion('nutra')">
+        <div>
+          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent3); margin-bottom:6px; font-weight:700;">Health / Supplements · D2C Shopify</div>
+          <h3>NutraPulse — Supplements Funnel</h3>
+        </div>
+        <div class="accordion-icon">+</div>
+      </div>
+      <div class="accordion-body" id="nutra-body">
+        <div class="accordion-body-inner">
+          <div class="grid-2">
+            <div>
+              <div class="spec-block">
+                <h4>Brand Positioning</h4>
+                <p style="font-size:0.88rem; max-width:none;">NutraPulse is a science-backed supplement brand targeting 28–45 year-old US health enthusiasts. Flagship product: pre-workout and protein. Subscription model available. AOV: $75. Shopify + ReCharge.</p>
+              </div>
+
+              <div class="spec-block">
+                <h4>Funnel Architecture</h4>
+                <div class="funnel-diagram">
+                  <div class="funnel-stage tofu">TOFU — Problem-aware content: Meta + Google Search ("best pre-workout")</div>
+                  <div class="funnel-stage mofu">MOFU — Solution-aware: Comparison, ingredient education, reviews</div>
+                  <div class="funnel-stage bofu">BOFU — Product ready: Subscribe & save offer, free shipping threshold</div>
+                  <div class="funnel-stage ret">RETENTION — Refill reminder + LTV subscription upsell</div>
+                </div>
+              </div>
+
+              <div class="spec-block">
+                <h4>Campaign Structure</h4>
+                <ul>
+                  <li>Google Search: Brand + competitor + ingredient keywords</li>
+                  <li>Google Shopping: Full catalog + Performance Max</li>
+                  <li>Meta: Video education → VSL → offer page</li>
+                  <li>Meta Retargeting: Ingredient page viewers, trial offer page visitors</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="spec-block">
+                <h4>Creative Angles Tested</h4>
+                <div style="margin-top:8px;">
+                  <span class="angle-tag">Ingredient education</span>
+                  <span class="angle-tag">Before/after transformation</span>
+                  <span class="angle-tag">Lab test / transparency</span>
+                  <span class="angle-tag">Vs competitor comparison</span>
+                  <span class="angle-tag">Athlete endorsement style</span>
+                  <span class="angle-tag">Subscribe & save savings</span>
+                  <span class="angle-tag">30-day challenge</span>
+                  <span class="angle-tag">Doctor/expert hook</span>
+                </div>
+              </div>
+
+              <div class="spec-block">
+                <h4>Landing Page Wireframe Specs</h4>
+                <ul>
+                  <li>VSL or explainer video above fold</li>
+                  <li>Ingredient breakdown with benefit callouts</li>
+                  <li>Side-by-side: One-time vs Subscribe pricing</li>
+                  <li>Third-party test results / COA module</li>
+                  <li>Reviews with filter by goal (energy / muscle / focus)</li>
+                  <li>Guarantee: 30-day money-back, no questions</li>
+                </ul>
+              </div>
+
+              <div class="spec-block">
+                <h4>Email Flow Map</h4>
+                <ul>
+                  <li>Welcome: D0 welcome + ingredient breakdown → D3 how to use → D7 social proof</li>
+                  <li>Abandoned cart: H1 save cart → H6 ingredient reminder → H24 + free shipping offer</li>
+                  <li>Post-purchase: D1 how to use → D10 check-in → D25 refill reminder</li>
+                  <li>Subscription upsell: D14 upgrade prompt → D28 loyalty reward</li>
+                </ul>
+              </div>
+
+              <div class="spec-block">
+                <h4>KPI Logic Assumptions</h4>
+                <div class="kpi-grid">
+                  <div class="kpi-item"><div class="kpi-val">3.5×</div><div class="kpi-lbl">Target ROAS</div></div>
+                  <div class="kpi-item"><div class="kpi-val">3.8%</div><div class="kpi-lbl">CVR Goal</div></div>
+                  <div class="kpi-item"><div class="kpi-val">28%</div><div class="kpi-lbl">Sub Rate</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <a href="contact.html" class="btn btn-primary">Build This System for My Brand →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: NORTHWICK HOME -->
+    <div class="accordion-item" id="northwick">
+      <div class="accordion-header" onclick="toggleAccordion('northwick')">
+        <div>
+          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent2); margin-bottom:6px; font-weight:700;">Home Decor · D2C Shopify</div>
+          <h3>Northwick Home — Home Decor Funnel</h3>
+        </div>
+        <div class="accordion-icon">+</div>
+      </div>
+      <div class="accordion-body" id="northwick-body">
+        <div class="accordion-body-inner">
+          <div class="grid-2">
+            <div>
+              <div class="spec-block">
+                <h4>Brand Positioning</h4>
+                <p style="font-size:0.88rem; max-width:none;">Northwick Home is a premium home decor brand targeting 30–50 year-old US homeowners and renters. Modern Scandinavian aesthetic. High-AOV: $120–$400. Catalog of 200+ SKUs. Shopify.</p>
+              </div>
+
+              <div class="spec-block">
+                <h4>Funnel Architecture</h4>
+                <div class="funnel-diagram">
+                  <div class="funnel-stage tofu">TOFU — Lifestyle imagery: Meta catalog + Pinterest + broad Google</div>
+                  <div class="funnel-stage mofu">MOFU — Room style content: Specific product pages, category browsers</div>
+                  <div class="funnel-stage bofu">BOFU — Intent: ATC + IC, catalog retargeting with dynamic ads</div>
+                  <div class="funnel-stage ret">RETENTION — Post-purchase room completion + seasonal restock</div>
+                </div>
+              </div>
+
+              <div class="spec-block">
+                <h4>Campaign Structure</h4>
+                <ul>
+                  <li>Meta Dynamic Catalog: Broad + LAL audience split</li>
+                  <li>Meta Retargeting: Product page + ATC dynamic ads</li>
+                  <li>Google Shopping: Catalog segmented by room type + AOV</li>
+                  <li>Google Search: High-intent style queries ("modern dining table")</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="spec-block">
+                <h4>Creative Angles Tested</h4>
+                <div style="margin-top:8px;">
+                  <span class="angle-tag">Room transformation reveal</span>
+                  <span class="angle-tag">Style the room video</span>
+                  <span class="angle-tag">Free interior design tip</span>
+                  <span class="angle-tag">Seasonal refresh angle</span>
+                  <span class="angle-tag">Comparison: Old vs new room</span>
+                  <span class="angle-tag">Customer photo UGC</span>
+                  <span class="angle-tag">White-glove delivery hook</span>
+                  <span class="angle-tag">Sustainability / materials</span>
+                </div>
+              </div>
+
+              <div class="spec-block">
+                <h4>Landing Page Wireframe Specs</h4>
+                <ul>
+                  <li>Room-scene hero image (aspirational lifestyle)</li>
+                  <li>Shoppable room feature: click product in scene</li>
+                  <li>Filtering: By room / style / price</li>
+                  <li>Social proof: 850+ customer photos</li>
+                  <li>Bundling module: "Complete the room" cross-sells</li>
+                  <li>Free shipping threshold progress bar</li>
+                </ul>
+              </div>
+
+              <div class="spec-block">
+                <h4>Email Flow Map</h4>
+                <ul>
+                  <li>Welcome: D0 brand welcome + style quiz → D3 featured collections → D7 customer rooms</li>
+                  <li>Abandoned cart: H2 → H8 styling tip → H48 + free shipping nudge</li>
+                  <li>Post-purchase: D1 confirmation + care guide → D14 room completion → D45 new arrivals</li>
+                  <li>Seasonal: Spring refresh, Fall update, Holiday gift guide</li>
+                </ul>
+              </div>
+
+              <div class="spec-block">
+                <h4>KPI Logic Assumptions</h4>
+                <div class="kpi-grid">
+                  <div class="kpi-item"><div class="kpi-val">3.2×</div><div class="kpi-lbl">Target ROAS</div></div>
+                  <div class="kpi-item"><div class="kpi-val">1.9%</div><div class="kpi-lbl">CVR Goal</div></div>
+                  <div class="kpi-item"><div class="kpi-val">$210</div><div class="kpi-lbl">Target AOV</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <a href="contact.html" class="btn btn-primary">Build This System for My Brand →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta-section" style="margin-top:32px; padding:80px 0;">
+  <div class="container">
+    <h2>Want This Built for Your Store?</h2>
+    <p>Book a free audit. We'll review your funnel and tell you exactly what's leaking.</p>
+    <a href="contact.html" class="btn btn-primary" style="font-size:1rem; padding:16px 36px;">Book Free Audit →</a>
+  </div>
+</section>
+
+<!-- FOOTER injected by nav.js -->
+<script src="assets/nav.js"></script>
+<script>
+  function toggleAccordion(id) {
+    const item = document.getElementById(id);
+    const body = document.getElementById(id + '-body');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.accordion-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.accordion-body').style.maxHeight = '0';
+    });
+
+    // Open clicked if it was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+</script>
+</body>
+</html>
